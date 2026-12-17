@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onestreamer-xtuner"
+version = "0.2.0"
+description = "OneStreamer supervised video training with XTuner and Qwen3-VL"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "addict",
+    "codetiming",
+    "cyclopts>=4,<5",
+    "datasets>=3.6,<4",
+    "decord==0.6.0",
+    "GitPython",
+    "huggingface-hub>=0.34,<1",
+    "loguru",
+    "mmengine==0.11.0rc0",
+    "more-itertools",
+    "numpy",
+    "opencv-python-headless<=4.12.0.88",
+    "packaging",
+    "pillow",
+    "pydantic>=2.10,<3",
+    "PyYAML",
+    "safetensors",
+    "setuptools<81",
+    "tensorboard",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "tqdm",
+    "transformers==4.57.0",
+    "typing-extensions>=4.12",
+    "xxhash",
+]
+
+[tool.setuptools.packages.find]
+include = ["xtuner", "xtuner.*"]

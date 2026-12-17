@@ -1,0 +1,8 @@
+OneStreamer training code includes components from XTuner by OpenMMLab and the
+XTuner contributors, distributed under the Apache License, Version 2.0.
+Upstream source: https://github.com/InternLM/xtuner/tree/812c1021efb37c911faee11b4b7ef27b7a0a1373
+
+The OneStreamer contributors adapted video sampling, multi-turn multimodal
+tokenization, the training entry point and package exports for this release.
+Individual source files retain their upstream notices. Dataset annotations
+and source media are subject to their respective dataset terms.

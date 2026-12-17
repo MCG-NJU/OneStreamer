@@ -42,6 +42,7 @@
   <a href="#overview">Overview</a> ·
   <a href="#method">Method</a> ·
   <a href="#models-and-data">Models and data</a> ·
+  <a href="Xtuner-Online/README.md">Training</a> ·
   <a href="#results">Results</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#citation">Citation</a>
@@ -51,8 +52,10 @@
 
 ## :fire: Updates
 
-- **2026/10/15**: 🔥🔥 The **source videos for OneStreamer-Core** are now available on [Hugging Face](https://huggingface.co/datasets/yyd7/OneStreamer-Core-SourceVideo)!
-- **2026/10/09**: 🎉🎉🎉 **OneStreamer** achieves **36.7** on [InteractionBench](https://github.com/Espere-1119-Song/InteractionBench) with **native streaming**, ranking first among the reported open-source methods across both the **Native Streaming** and **Native Real-time Interaction System** categories!
+- **2026/12/17** 🎉 **OneStreamer** has been accepted to **ICLR 2027** with strong reviewer scores of **4 / 4 / 4 / 3 / 3**!
+- **2026/12/17** 🚀 We've open-sourced the [**OneStreamer-4B training code**](Xtuner-Online/README.md), data converter, and training recipe!
+- **2026/10/15** 🔥🔥 The **source videos for OneStreamer-Core** are now available on [Hugging Face](https://huggingface.co/datasets/yyd7/OneStreamer-Core-SourceVideo)!
+- **2026/10/09** 🎉🎉🎉 **OneStreamer** achieves **36.7** on [InteractionBench](https://github.com/Espere-1119-Song/InteractionBench) with **native streaming**, ranking first among the reported open-source methods across both the **Native Streaming** and **Native Real-time Interaction System** categories!
 
 ## Overview
 
@@ -85,7 +88,7 @@ For proactive QA, `</Silence>` means continued observation, `</Standby>` indicat
 
 | Resource | Description | Availability |
 | :--- | :--- | :--- |
-| [OneStreamer-4B](https://huggingface.co/MCG-NJU/OneStreamer-4B) | 4B streaming video model initialized from Qwen3-VL-4B-Instruct | Public access pending |
+| [OneStreamer-4B](https://huggingface.co/MCG-NJU/OneStreamer-4B) | 4B streaming video model initialized from Qwen3-VL-4B-Instruct | Hugging Face model |
 | [OneStreamer-1M](https://huggingface.co/datasets/MCG-NJU/OneStreamer-1M) | Over one million records for streaming video interaction | Hugging Face dataset |
 
 OneStreamer-1M covers proactive caption memory, perception and memory QA, proactive QA, and proactive interaction. Its synthesis pipeline aligns both the content and release time of each target with the evidence observed so far.
@@ -152,12 +155,17 @@ The [inference example](Inference/README.md) includes the counting video and run
 
 | Directory | Purpose | Guide | Entry point |
 | :--- | :--- | :--- | :--- |
-| `Inference/` | Run proactive inference on a video and user instruction | [Inference guide](Inference/README.md) | [`inference.py`](Inference/inference.py) |
-| `Eval/` | Evaluate eight benchmarks, with separate inference and scoring | [Evaluation guide](Eval/README.md) | [`run_eval_8gpu.sh`](Eval/run_script/run_eval_8gpu.sh) |
+| `Xtuner-Online/` | Train OneStreamer-4B on OneStreamer-1M | [Training guide](Xtuner-Online/README.md) | [`train.py`](Xtuner-Online/recipes/onestreamer/train.py) |
+| `Inference/` | Run proactive inference on streaming video | [Inference guide](Inference/README.md) | [`inference.py`](Inference/inference.py) |
+| `Eval/` | Run inference and scoring on eight benchmarks | [Evaluation guide](Eval/README.md) | [`run_eval_8gpu.sh`](Eval/run_script/run_eval_8gpu.sh) |
 
 ## Quick start
 
-### Prepare the environment and checkpoint
+### Train OneStreamer-4B
+
+We trained OneStreamer-4B on streaming video interactions from [OneStreamer-1M](https://huggingface.co/datasets/MCG-NJU/OneStreamer-1M) and added offline [LLaVA-Video](https://huggingface.co/datasets/lmms-lab/LLaVA-Video-178K) examples to preserve general video understanding. Follow the [XTuner-Online training guide](Xtuner-Online/README.md) to convert the public annotations, prepare the media, and launch training.
+
+### Prepare the inference and evaluation environment
 
 Follow [Evaluation / Preparation](Eval/README.md#preparation) to create the `onestreamer-eval` environment. The evaluated stack uses Python 3.10, PyTorch 2.6.0 with CUDA 12.4, Transformers 4.57.6, and FlashAttention-2. The guide includes the required installation order and exact dependency versions.
 
@@ -203,7 +211,7 @@ Independent scoring uses saved annotations and predictions and needs no GPU, che
 
 Project code is licensed under [Apache-2.0](LICENSE). Third-party components retain their original licenses; see [NOTICE](NOTICE). Dataset media and model checkpoints remain subject to their respective source terms.
 
-We thank the authors of [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [VLMEvalKit](https://github.com/open-compass/VLMEvalKit), and the benchmark and data resources used in this project. Figures in this README are taken from the OneStreamer paper; their sources are listed in [assets/README.md](assets/README.md).
+We thank the authors of [XTuner](https://github.com/InternLM/xtuner), [Qwen3-VL](https://github.com/QwenLM/Qwen3-VL), [VLMEvalKit](https://github.com/open-compass/VLMEvalKit), and the benchmark and data resources used in this project. Figures in this README are taken from the OneStreamer paper; their sources are listed in [assets/README.md](assets/README.md).
 
 ## Citation
 

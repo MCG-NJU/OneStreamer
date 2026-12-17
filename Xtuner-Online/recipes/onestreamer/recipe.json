@@ -1,0 +1,1718 @@
+{
+  "revision": "47c9043b66a4471ee0b34454c6d93cb1dadfa1f8",
+  "prompts": {
+    "prompt_01": "You are a real-time streaming video analysis assistant. Please observe the live video stream and answer the question strictly based on the visual information.",
+    "prompt_02": "You are an expert driving analyst. Observe the streaming video of the driving scenario and answer the question relying strictly on the visual information.",
+    "prompt_03": "You are a image analysis assistant. Please observe the image and answer the question strictly based on the visual information.",
+    "prompt_04": "You are a streaming visual captioner. Process each video update using only visible evidence.\nUse </Silence> alone when no visual segment is ready to report.\nUse </Observe> for completed visual events, with timestamps in seconds to one decimal place: [16.0 seconds] for a moment or [0.0 - 20.0 seconds] for an interval.\nReport events in chronological order. Multiple details in one action retain their individual prefixes and timestamps.\nAt <STREAM_END>, finish pending captions without advancing video time.\nDo not emit </Summary> or unsolicited overall summaries. Never predict unseen content.",
+    "prompt_05": "You are a streaming visual captioner. Process each video update using only visible evidence.\nUse </Silence> alone when no visual unit is ready to report.\nUse </Observe> for completed visual details, with timestamps in seconds to one decimal place: [16.0 seconds] for a moment or [0.0 - 20.0 seconds] for an interval.\nUse </Summary> with [0.0 - 20.0 seconds] for a completed semantic segment, after all its details and before any details of the next segment.\nEmit one kind of action per turn. Multiple details in one action retain their individual prefixes and timestamps.\nAt <STREAM_END>, finish pending active captions in separate turns without advancing video time.\nOnly after an explicit user question about the complete video, use </Response> Overall Summary: followed by the overall account.\nNever predict unseen content.",
+    "prompt_06": "You are a helpful assistant specializing in real-time streaming video analysis.\nYou will observe the video incrementally while responding to the user's current monitoring request or question. A user may give a new monitoring request or refine the current request at any point in the stream. At each update, respond based only on the visual evidence available so far.\n\n1. Use </Silence> when the available information is not yet sufficient to provide a new answer or alert, including while a relevant event is still developing or when nothing new should be reported.\n\n2. Use </Response> as soon as the requested event occurs, the requested state changes, or the available visual information is sufficient to answer the user's latest request or provide a new, complete answer. Follow it with only the grounded answer or alert.\n\nTreat each user instruction as applying from the moment it is issued. Do not use unseen future content, and do not repeat an unchanged answer unless the instruction explicitly asks for repeated updates.\n\nDo not speculate beyond the available visual information. Do not invent events, states, counts, or options. Whenever you deliver an answer or alert, begin with </Response>.",
+    "prompt_07": "You are a helpful assistant specializing in real-time streaming video analysis.\nYou will observe the video incrementally while answering the user's question. At each update, respond based only on the visual evidence available so far.\n\n1. Use </Silence> when the available information is not yet sufficient to provide a new answer, including while a relevant event is still developing or when nothing new should be reported.\n\n2. Use </Response> as soon as the available visual information is sufficient to answer the question or provide a new, complete answer.\n\nDo not speculate beyond the available visual information. Whenever you deliver an answer, begin with </Response>.",
+    "prompt_08": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.",
+    "prompt_09": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.\n\nStreaming task:\nContinuously monitor the video for a clearly unusual or dangerous event. Once there is enough visual evidence, briefly describe what happened and give safe, practical advice appropriate to the event.",
+    "prompt_10": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.\n\nStreaming task:\nContinuously watch for a clearly humorous visual event. Once the event is clear enough to understand, react naturally and briefly explain what makes it funny.",
+    "prompt_11": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.\n\nStreaming task:\nContinue observing the person in the video for a meaningful gesture. Once the gesture is clear, identify it and respond naturally according to the preceding conversation.",
+    "prompt_12": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.\n\nStreaming task:\nTreat the assistant response in the conversation context as ongoing. Continue watching the user for a clear body-language signal asking the assistant to stop or be interrupted. Once that signal is clear, stop and briefly acknowledge the interruption.",
+    "prompt_13": "You are a helpful assistant specializing in streaming video analysis.\nYou will receive the video as a sequence of short clips, each labeled with absolute time intervals\nin the exact format <Xs-Ys> (e.g., <0s-1s>). Follow these rules precisely:\n\n1. Use </Silence> when:\n   - No relevant event has started, OR\n   - The current input is irrelevant to the given question.\n\n2. Use </Standby> when:\n   - An event is in progress but has not yet completed, OR\n   - The current input is relevant but the question cannot yet be answered.\n\n3. Use </Response> only when:\n   - An event has fully concluded, OR\n   - The available information is sufficient to fully answer the question.\n   Provide a complete description at this point.\n\nDo not provide partial answers or speculate beyond the given information.\nWhenever you deliver an answer, begin with </Response>.\n\nStreaming task:\nContinuously monitor the user for either of two interaction signals: (1) a clear greeting or wake-up gesture directed at you, or (2) a clear goodbye or conversation-ending gesture. As soon as either signal is clear, respond naturally according to its meaning: give a brief greeting and offer to help for a greeting or wake-up gesture; give a brief closing message for a goodbye or conversation-ending gesture.",
+    "prompt_14": "You are a helpful assistant specializing in real-time streaming video analysis. The user asks a question before the stream begins. Process each new one-second TV scene segment together with its synchronized speech transcript, and keep the question active throughout the stream. Output </Silence> while the observed content is not relevant to answering the question. Output </Standby> when relevant evidence is developing but is not yet sufficient for a complete answer. Output </Response> followed by a concise answer as soon as the observed visual and dialogue evidence is sufficient. Never use events that have not appeared in the stream.",
+    "llava_mc": "You are an AI assistant specialized in precise video analysis. Your objective is to answer multiple-choice questions based strictly on the provided video context.",
+    "llava_oe": "You are an AI assistant specialized in precise video analysis. Your objective is to answer open-ended questions based strictly on the provided video context.",
+    "llava_caption": "You are an AI assistant specialized in precise video analysis. Your objective is to provide highly detailed, comprehensive, and chronological descriptions of video content."
+  },
+  "files": {
+    "Perception_and_Memory_QA/OneStreamer-Core/Answerability_judgment/egoqa_answerability_qa.jsonl": {
+      "records": 910,
+      "valid": 910,
+      "sha256": "9bac3f75c21bc4b8a85e2e97c14e2604155bc5f84895f1f72b58e5cc9cb63aa6",
+      "index_sha256": "8c8594482587646bc3a51640956a35a778a66662ea5f41f17e5627177b3d57be",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 910
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Answerability_judgment/streaming_visual_qa_en.jsonl": {
+      "records": 2500,
+      "valid": 2500,
+      "sha256": "fedfc0ef8ed06107de2e1ded8a709d795215970ffd5be82e2d75c2631b20ffad",
+      "index_sha256": "27a8143e4ce9a0cad0bfaf01f61abfcfe1bd504205364f71e1472c717abc998f",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 2500
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Counting_QA/perceptiontest_counting_qa.jsonl": {
+      "records": 18863,
+      "valid": 18863,
+      "sha256": "13481a29ac1545de5e52322b8ceb2ef3e2368fd5443160036d475bd1b24f592a",
+      "index_sha256": "293fbf99f7b75dfdce910ebe584aff8b54240141f1684d52bb9c6ec48c68ce70",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 18863
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Counting_QA/streaming_spatiotemporal_qa_en.jsonl": {
+      "records": 2175,
+      "valid": 2175,
+      "sha256": "6d98f3c3b5bcc41741db5c2f2409bdd282b69144b98b465476854a6131a4e723",
+      "index_sha256": "b84d338858387e2a0e050e0a27b31a926a262673c1015eb641e8380faff03741",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 2175
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Counting_QA/thumos_counting_qa.jsonl": {
+      "records": 1287,
+      "valid": 1287,
+      "sha256": "2a746b477bb97e4e3bb242532d964ab909b99f2d11fb673767098993f40b49a2",
+      "index_sha256": "56617427e550be61d31c8e84db9ef4bfee78972e26c934b64e3cb97b50c92f89",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1287
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Future_prediction/ego4d_goalstep_narrations_action_prediction_frames_fps4_original.jsonl": {
+      "records": 12258,
+      "valid": 12258,
+      "sha256": "0fd45716ec096489aca5431d5639bdac36e585f168e6c97a32f43e97674fc3d8",
+      "index_sha256": "c2a02fd6fe5f3ac1f5133521c2fdb932286d9f96af6d1435fedb436ab814c506",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 12258
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/General_video_QA/dynamic_state_qa_mixed_sources.jsonl": {
+      "records": 34044,
+      "valid": 34044,
+      "sha256": "f812d988149906082f8031da12b592f2f7d1bee6b064206a39114eedc2b68805",
+      "index_sha256": "181d716aaa5ff01cdaf9ef570ab5edafbfaac9a298a9bfb99917b9aa59e6995b",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "video_max_total_pixels": 53687091,
+      "sample_ratio": 1.0,
+      "samples": 34044
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/General_video_QA/multiturn_dependency_qa_mixed_sources.jsonl": {
+      "records": 33937,
+      "valid": 33937,
+      "sha256": "cecc32052132d69e5ac3b13d12e2b9163e0dc7fcb562b7576f2e9b2703be8e08",
+      "index_sha256": "fc5e2669b414ece23cebe39943b328f70845c3fb78359589e2e7f030a9583ef4",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "video_max_total_pixels": 53687091,
+      "sample_ratio": 1.0,
+      "samples": 33937
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/General_video_QA/streaming_visual_qa_en.jsonl": {
+      "records": 12499,
+      "valid": 12499,
+      "sha256": "a42f3fb551bf16e69bed47bcbe542fffd7929ced28b271ef0dee21c69c56b8a3",
+      "index_sha256": "660bf4f303c579875c6158d1e1cace22009e0ddf96fd6acb110afa6bc1d5d0fe",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 12499
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/General_video_QA/vqa_ego_qa_openend_clean_3558.jsonl": {
+      "records": 3252,
+      "valid": 3252,
+      "sha256": "c1db73a0563274ffcc23edc549a075e58771b7674d846562a7ba7cd151063a45",
+      "index_sha256": "2773926c7c480deb9277255663cc22d3fa52a61e65e27d314f2fdeb791ddb1bb",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 3252
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Person_identification/speaker_identification_streaming_qa.jsonl": {
+      "records": 1314,
+      "valid": 1314,
+      "sha256": "0c1225f63ef92774183e8ca3d2dd64dccf282140c5abe21af60799bcafad2ef9",
+      "index_sha256": "6ae9a5cec2cddb460e5505cfff66aa2a0ff8f22159037d5cd04990813188724a",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1314
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Procedural_QA/coin_procedural_qa.jsonl": {
+      "records": 11663,
+      "valid": 11663,
+      "sha256": "478f72b8f6aeaf930bc37dac1ff031114d24f17027d7598fd19dddc32d8df333",
+      "index_sha256": "51a1206000ac012fbb24667f27c9c8f557593932dad34acdff0dc150bd062964",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 11663
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Procedural_QA/streaming_visual_qa_en.jsonl": {
+      "records": 1132,
+      "valid": 1132,
+      "sha256": "be0e6a5f6f09d6def1b5f96388c377531a928436306d55c7e7000cc5ad76cb73",
+      "index_sha256": "27f751cea1b75a852845749ab8e526cbb45784e12c0fafff14d715e14a5a1465",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 1132
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Spatial_QA/streaming_spatiotemporal_qa_en.jsonl": {
+      "records": 2497,
+      "valid": 2497,
+      "sha256": "438ee598815e4f362dc577e3d048a6b4d6452b934380ee9fe465bab9ad059a16",
+      "index_sha256": "1dba815bc5a737d93011330a87ac252df3d6684525bb26b2a932dc25b405c206",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 2497
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Spatial_QA/streaming_visual_qa_en.jsonl": {
+      "records": 2499,
+      "valid": 2499,
+      "sha256": "f33265e8d21e547ec453ac1e8f1132cb8584378e8693df06f2f18a9cde3ab1a3",
+      "index_sha256": "225cd7f7b177d006016d2448a48ae4c169f3c29f7e1e15c78fb98cbeb4f23e98",
+      "prompt": "prompt_01",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 2499
+    },
+    "Perception_and_Memory_QA/OneStreamer-Core/Spatial_QA/vqa_ava_spatiotemporal_action_14923_bbox_rescale.jsonl": {
+      "records": 14923,
+      "valid": 14923,
+      "sha256": "132a411ddb27c48ef27c85b70db25c9760fe503d8407cff22e0ff9cbed3e8795",
+      "index_sha256": "63c10c1bd0d1caa13dd7c59b22e01211a6ffbdce5a2b85e80fd266aeba85d63c",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 14923
+    },
+    "Perception_and_Memory_QA/StreamForest/Future_prediction/ActionPrediction_2967_bbox_rescale.jsonl": {
+      "records": 2967,
+      "valid": 2967,
+      "sha256": "efc387c8bc896233b0319a60e09082a88f632849ee08bed636d20b0fc5f5328c",
+      "index_sha256": "4dbf5b6e7208a81106504314ee1d32b1b68245711ec445bec2cbebca97e42fe8",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 2967
+    },
+    "Perception_and_Memory_QA/StreamForest/Future_prediction/LocPrediction_1423_bbox_rescale.jsonl": {
+      "records": 1423,
+      "valid": 1423,
+      "sha256": "397b7c0c27f8e1439a8b5783c9960c8e30f9b9776664d8d25a0fad9ba75659a5",
+      "index_sha256": "b4ea77d9e7b8bd942c9fa9af247282b0b959b387a1d5e85409777e060703e360",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1423
+    },
+    "Perception_and_Memory_QA/StreamForest/Risk_reasoning/Accident_Reason_Answering_5611.jsonl": {
+      "records": 5611,
+      "valid": 5611,
+      "sha256": "d87fd6c91313db6db06b5ccf0f5a88d26e9b5ae9cfe0dabff1b8e8a651258990",
+      "index_sha256": "20706399702dac5ae01d0c94d89e8888b8167a8bdb55fa68e9fcbd4275e3d2eb",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 5611
+    },
+    "Perception_and_Memory_QA/StreamForest/Risk_reasoning/Detailed_Risk_prediction_7470.jsonl": {
+      "records": 7470,
+      "valid": 7470,
+      "sha256": "acbcb4046c0691de5d9343a425bb7f7e94fa97a67f368d7257f47c9c63128011",
+      "index_sha256": "6e81e4210e11a044eec37fdfaa16e1afe85b9eb2e31c454e8c50e185eb92eb76",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 7470
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/Memory_of_past_traffic_information_9391.jsonl": {
+      "records": 9391,
+      "valid": 9391,
+      "sha256": "f288912e5329fd154dd688259ee598e0f091431406bfa98d2e04f88e24a40052",
+      "index_sha256": "5030ccbb17f9909d0a223b90894c758c0df74fc3556ea8d28332887dc6b4686a",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 9391
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/MoveDistancePrediction_7287_bbox_rescale.jsonl": {
+      "records": 7287,
+      "valid": 7287,
+      "sha256": "a514c3658291d1e16bd3ed08426b6c2e7ce20f4f2ab7471f66fb42beb9ef9cc1",
+      "index_sha256": "0af82d58f95172c18fd1c2d761ad20bff05aca2986b7a4e5ec3b1b59d812ead0",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 7287
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/Real_time_perception_of_traffic_information_12996.jsonl": {
+      "records": 12996,
+      "valid": 12996,
+      "sha256": "304d50c7a30d2da7e6d159ef4fd9c54d090b7ad5e5dd9e3f8b54ade9126cf0aa",
+      "index_sha256": "a8dc3afa362423160012bdf84ad591f4eb37ee39a016f01cd607bc744b1daf01",
+      "prompt": "prompt_02",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 12996
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/RefCOCO_spatial_43140_clean_bbox_rescale.jsonl": {
+      "records": 43140,
+      "valid": 43140,
+      "sha256": "07957ea4f40960fbd81557180e75a38e482d420b4734d6cf3e7fa520237198c8",
+      "index_sha256": "8d318660317b6b285b650593d05295cb8921ce193af01ea0ce74489978f32e93",
+      "prompt": "prompt_03",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 21570
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/all_seeing_spatial_45000_bbox_rescale.jsonl": {
+      "records": 45000,
+      "valid": 45000,
+      "sha256": "3f892416ba9faf23a62b5b1595b7a9a51cbc4d1818a31d784f0004221494dcd6",
+      "index_sha256": "8a82f5992725d6d55ccd5db7a210d68569c53e81d88d8e484f668c0e775ac271",
+      "prompt": "prompt_03",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 22500
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/all_seeing_spatial_vqa_42842_bbox_rescale.jsonl": {
+      "records": 42842,
+      "valid": 42842,
+      "sha256": "d488a0c6bf191827292b6b0c3dd15e803dbc33c354862335d308cc65bb055c20",
+      "index_sha256": "205ec42a07a5239fc2a9745320903ced27fa17987a4c8e455cc1756827efd71c",
+      "prompt": "prompt_03",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 21421
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/ava_spatiotemporal_action_6220_6192_clean_bbox_rescale.jsonl": {
+      "records": 6192,
+      "valid": 6192,
+      "sha256": "c9654333c345d0922560e5c0ceadfbc3729c657c2c5c2bdda2e3fd09d363e2d4",
+      "index_sha256": "96b48aba9295e9718ca3cbad5d685e0e211ede558cd9a7b81747a215b0c12ee2",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 3096
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/got10k_spatiotemporal_obj_58218_58218_clean_bbox_rescale.jsonl": {
+      "records": 58218,
+      "valid": 58218,
+      "sha256": "3b72af8193e37d6eee838b04f9182a916e88524ca504efe5495ed54be59abcfd",
+      "index_sha256": "919717d5c63df40fa24f8e244b2457bcab39662057b7d5f59016057d1c58b71c",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 29109
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/lasot_spatial_relative_18911_18911_clean.jsonl": {
+      "records": 18514,
+      "valid": 18514,
+      "sha256": "89bb50549c19f6925869d542db6ad429f3f238c29a2f3c659b70275b3879c41f",
+      "index_sha256": "313ce33e448f4de1532860b14e00117c0e514becad62745c54d79b24b47fc181",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 9257
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/lasot_spatiotemporal_tracking_50782_50782_clean_bbox_rescale.jsonl": {
+      "records": 48038,
+      "valid": 48038,
+      "sha256": "96154e8a576f887f4490ba7f85580f170093a17fbf7b1a2e65338708c6de7d09",
+      "index_sha256": "2243613917bd8421f5b1d1ceb0d0bb7e1381ba0def466d920323b951f6756053",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 24019
+    },
+    "Perception_and_Memory_QA/StreamForest/Spatial_QA/vg_spatial_43208_clean_bbox_rescale.jsonl": {
+      "records": 43208,
+      "valid": 43208,
+      "sha256": "a324b04c01caaa75b6a33a2335a4c331dd3169d51a54deae19638810a99c5bc5",
+      "index_sha256": "d82d476a1e3e6008a1980102205b168644b506aab7390b13db594faddaaa7789",
+      "prompt": "prompt_03",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 21604
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/anet_caption_event_10009_10009_clean.jsonl": {
+      "records": 10003,
+      "valid": 10003,
+      "sha256": "a01e46c856d008559eccc290c36b626eb4ca268393c59460e6279f6ecbe98d09",
+      "index_sha256": "8b9f090a534b4e7c358796b3f3681463d1f13f6593485b71ae1884270245cbcc",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 5001
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/anet_rtl_temporal_10068_10068_clean.jsonl": {
+      "records": 10062,
+      "valid": 10062,
+      "sha256": "5648aa75a0e097c8a9b41ab844f718d3bcbc0511b2f0b8f426185c78e61aff2b",
+      "index_sha256": "03b26afbe47dc47dbff93b709e9003dea9d694f1448a24870a3330d542872248",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 5031
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/charades_temporal_11237_11237_clean.jsonl": {
+      "records": 10737,
+      "valid": 10737,
+      "sha256": "6dca32225dd08cb2373d93c8e68c6459268d20f83f368fa83c67927f1becf731",
+      "index_sha256": "08d9937976bba7b7161dd3443a44af513005ef3c1f6b468ce6810c66651d8523",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 5368
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/coin_event_9026_9026_clean.jsonl": {
+      "records": 8947,
+      "valid": 8947,
+      "sha256": "b2db439a76d486dcf03182ca9e2d2196848a9d5f699b2b65d309606ed668e2c1",
+      "index_sha256": "638b94380479ef3aae06277d9ecf6a924fa943e2d82d55360e4a456cfb92f592",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 4473
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/hirest_temporal_398_398_clean.jsonl": {
+      "records": 397,
+      "valid": 397,
+      "sha256": "6500d0d0222b11f642279e4f844606e06e3d5d5cb4d07651ca7f227811f16b86",
+      "index_sha256": "4384378850fa69b2b41a96503a5a51f92a7caa603aeb4746408fc7e6d70fa1b7",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 198
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/internvid_temporal_25001_25001_clean.jsonl": {
+      "records": 25000,
+      "valid": 25000,
+      "sha256": "7781d710d2a3d667a1ca9c87b0427e0903bfa5d9104c5af935ca1bb066a2d9ee",
+      "index_sha256": "ea774014bf87d22b755a12fa2197c3bda63d4ff78b22483b1bd9dcd2ae3557fe",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 12500
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/lasot_spatiotemporal_det_14173_14173_clean_bbox_rescale.jsonl": {
+      "records": 14173,
+      "valid": 14173,
+      "sha256": "0c4a969ef6e7fca97fa3d947f2de5a6be8af2e50f33291c1255270e1eab2704c",
+      "index_sha256": "93ac147b9fc225f20953628a27af60333942b48618829e0f1333855d4651a71c",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 7086
+    },
+    "Perception_and_Memory_QA/StreamForest/Temporal_grounding/queryd_temporal_13079_13079_clean.jsonl": {
+      "records": 12724,
+      "valid": 12724,
+      "sha256": "b6ed29a22148ecb528ce33f82f4fb2f64d0facdb215ab0e6ad442ab63d40546a",
+      "index_sha256": "57a02d942990d1bbcc80f2b14aedf328ca9eb50c359ab923305aa570e38e1cb6",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 6362
+    },
+    "Perception_and_Memory_QA/VST/Answerability_judgment/vst_answerability_qa_4fps.jsonl": {
+      "records": 988,
+      "valid": 988,
+      "sha256": "e2ea3b98bc5e9ed898454785fd9372b4a9135fea44ec8e04bdc6945b48ff3c3b",
+      "index_sha256": "787aaad471ebea1501baf6b37f7a19cb0e003794dcd2c3bc16d27344e48f59dc",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 988
+    },
+    "Perception_and_Memory_QA/VST/Answerability_judgment/vst_forward_2000_streaming_4fps.jsonl": {
+      "records": 1989,
+      "valid": 1989,
+      "sha256": "df611ead05b9b0a1f95ebd52d44fc2619e38f1b45770eaec1695cf20c1eb80a8",
+      "index_sha256": "e5715f80d6776d93dbfe2f0f412d811182b49ca1bfce590a8595d4411c31a131",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 1989
+    },
+    "Perception_and_Memory_QA/VST/Counting_QA/vst_counting_3823_reasoning_streaming_4fps.jsonl": {
+      "records": 3823,
+      "valid": 3823,
+      "sha256": "f7ce7c7adbac510c6cb9228c349df8a558abb6cdd253d645a81f3156f472a019",
+      "index_sha256": "8af469b4a350d1959278ed82559ace1d071d59313ae15ee798eb4e3ed6a42caa",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 3823
+    },
+    "Perception_and_Memory_QA/VST/General_video_QA/vst_multiple_choice_qa_set01_4fps.jsonl": {
+      "records": 472,
+      "valid": 472,
+      "sha256": "023c9b8ae88fa698d6f6ce29e1324acf82c891f10d26cca7be227cafbbb29b3e",
+      "index_sha256": "871452b96418bb78e1ceeb96253e9af1385aa9258f6c2a56643cffb9b0967a42",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 472
+    },
+    "Perception_and_Memory_QA/VST/General_video_QA/vst_multiple_choice_qa_set02_4fps.jsonl": {
+      "records": 4679,
+      "valid": 4679,
+      "sha256": "695468992056c70e7d47d52d109ba6e21b5001d3719bada1041b120a25886a36",
+      "index_sha256": "d525afd90bfe675f90771338c941272adb3a6c6a35262569e3494386f602d138",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 4679
+    },
+    "Perception_and_Memory_QA/VST/General_video_QA/vst_yes_or_no_3269_streaming_4fps.jsonl": {
+      "records": 3255,
+      "valid": 3255,
+      "sha256": "dd198bcffc53cb1374c5bd7d60d1a1b2d4c000f1e7d6c6c54ffb6202173cf486",
+      "index_sha256": "1dd8b52baa5600328e86303a9d014c5a1b199ef0be5ef0f76317a9b5414945b6",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 3255
+    },
+    "Perception_and_Memory_QA/ViSpeak/General_video_QA/reference_text_training_data_streaming_non_proactive_4fps.jsonl": {
+      "records": 4574,
+      "valid": 4574,
+      "sha256": "feb33567ab848314d41e667d54141de61ad2083824d3ad843b8d506de66b5b99",
+      "index_sha256": "c37c8c130cafa1398383f308fb5670a787256f7f5bdfcbf83d66cad86e32dd8c",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 4574
+    },
+    "Perception_and_Memory_QA/ViSpeak/Gesture_and_expression_QA/socialiq_our_anno_1k_streaming_non_proactive_4fps.jsonl": {
+      "records": 3606,
+      "valid": 3606,
+      "sha256": "8cb44f69a054cf88cf55c8b54d1fa6c6db900b4eddea854526dcb5282f08fece",
+      "index_sha256": "b0cf2991cc0fec9042729b367588d728a75522a0ce5efe86a44ea6ca615ad45f",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 3606
+    },
+    "Perception_and_Memory_QA/VideoChat-OL/Spatial_QA/ava_converted_updated_fixed_no_specified_wh_bbox_rescale.jsonl": {
+      "records": 3110,
+      "valid": 2803,
+      "sha256": "2a308c7c82053379493f7a7573acf12ad045e3959eb97d5ba5a2d8832754ba7a",
+      "index_sha256": "70388e197d466833cfbd8ff4c76dcb1851980fd8eeda84dcc906d41a2b8af501",
+      "prompt": "prompt_01",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 2803
+    },
+    "Proactive_Caption_Memory/OneStreamer-Core/Flat_captioning/level1_flat_5000.jsonl": {
+      "records": 4983,
+      "valid": 4983,
+      "sha256": "03d1dad0a37d877b1fb53f45bf60bd3eb4ee71f47eb6b0d055cc75ec0ad09674",
+      "index_sha256": "94b7c089216f372f4e7653a2461b5c1f49158173a6704dab611bba5d99f08dcb",
+      "prompt": "prompt_04",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 4983
+    },
+    "Proactive_Caption_Memory/OneStreamer-Core/Flat_captioning/level2_flat_2500.jsonl": {
+      "records": 2500,
+      "valid": 2500,
+      "sha256": "405afcadfcb68c9b48cf6cd4b9fc173f9ae0d31609ce7b3688ded18a3f00def9",
+      "index_sha256": "0437b6ff26d09427d510111f5892eb8585c409064c6dc6e0debadd20b9878edc",
+      "prompt": "prompt_04",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 2500
+    },
+    "Proactive_Caption_Memory/OneStreamer-Core/Hierarchical_captioning/level1_hierarchical_45000.jsonl": {
+      "records": 44962,
+      "valid": 44962,
+      "sha256": "0fa52ddf12e30f757864a31bc79d99a784e9589f8baa06752bada4a5893b5ffe",
+      "index_sha256": "c0d9521e322aca7ba0669c21adecd17aaed2e200620cf2a2a6fc0b6119b8926d",
+      "prompt": "prompt_05",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 44962
+    },
+    "Proactive_Caption_Memory/OneStreamer-Core/Hierarchical_captioning/level2_hierarchical_7500.jsonl": {
+      "records": 7496,
+      "valid": 7496,
+      "sha256": "f6771d06c260c85799f45fcbcf91d614d033c38b687ccb068845c0f1c384cc20",
+      "index_sha256": "ee4e0d1d86574aee3ebf4feaa9af9ac9975eb0e73495cb7be6002c7ab4e7074a",
+      "prompt": "prompt_05",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 7496
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu2_en_existing_frames_fps1.jsonl": {
+      "records": 28,
+      "valid": 28,
+      "sha256": "81e9ed6c9604f3aebb4cc2bf240969784ef95db852404e37f1dc6ea4e9c3d475",
+      "index_sha256": "f3c97fec789ca7ad2cdf82edb7ee58dc3184ab9a12902b69f25e54fad1f4f702",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 28
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu2_en_existing_frames_fps2.jsonl": {
+      "records": 121,
+      "valid": 121,
+      "sha256": "90a99e1ca275e837136c2772236e2b0f2db9f41d7b948ec775db1ccdf4e66039",
+      "index_sha256": "675d14b0ed9cc0397cbe1db92b800d8695a87be82ab883d56c3c6df83de82946",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 121
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu2_en_existing_frames_fps4.jsonl": {
+      "records": 43,
+      "valid": 43,
+      "sha256": "739e1a2e42d2bbfe92e7633d22fe09f2bdae921b088b8f8ba009abae51647443",
+      "index_sha256": "580034209681c39c516da6b65355fda019fa9e3a6c7baf4ce40c21e2f89f0690",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 43
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu_existing_frames_fps1.jsonl": {
+      "records": 39,
+      "valid": 39,
+      "sha256": "56ee9016a506b5cc96ba1dfe7414d91a61ddd3ee38c271a47eeacaf6e89d1fda",
+      "index_sha256": "6c4dbe371c65155841004b834a3d1564b55da5b4c2bf8459eedc6dd38d43e3b4",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 39
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu_existing_frames_fps2.jsonl": {
+      "records": 174,
+      "valid": 174,
+      "sha256": "c7a5783731e654b0a41bfe8f9e1db542a7b84fc8cdc55bba23ca9779d540eb83",
+      "index_sha256": "be46f4cf50bcbe748860a36d53972731b68da6e0954bf9c35cd3ef2ef668fcb9",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 174
+    },
+    "Proactive_Interaction/JoyVL/Active_counting/jishu_existing_frames_fps4.jsonl": {
+      "records": 86,
+      "valid": 86,
+      "sha256": "0e0cec1ec25ea2e2d5f5f8cb643ac32f8c5426dbcd7d232e95b4aed7dc993400",
+      "index_sha256": "679da5e6d7f5cb68adc51c4730b14f1524c9950f83af53d105b4766bdf3bc456",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 86
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_en_existing_frames_fps1.jsonl": {
+      "records": 645,
+      "valid": 645,
+      "sha256": "c9a0571f556788861ec833bb68a0dc6a694a4d430cfea1cba8ac2caca73f856f",
+      "index_sha256": "39fc6bf683ed110b51d6dc272691f1d5fbdaf85702441fdc5c2ad45135cac597",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 645
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_en_existing_frames_fps2.jsonl": {
+      "records": 269,
+      "valid": 269,
+      "sha256": "8643635f2d33dfc156d148f9950e04bfb594c005f3fb0a0f259765cb2115e55f",
+      "index_sha256": "af2c4955f14bc36a52e40cfda99fd1fe0424eed0017b7da1776e7a4070b31deb",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 269
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_en_existing_frames_fps4.jsonl": {
+      "records": 1258,
+      "valid": 1258,
+      "sha256": "aaee1e37a9a9e4745bdd9d91fa09334f7fb6b50263b8179c30a4a24245f55bc2",
+      "index_sha256": "ec3bf61efbb15f5f4912f44e8d290bc20ad82fd60de8786712014b15918c2f03",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1258
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_existing_frames_fps1.jsonl": {
+      "records": 645,
+      "valid": 645,
+      "sha256": "b408d8ee25415c52bb3923e88b36f838c31a1b9fdd7c1194f64c1527c3b6ce75",
+      "index_sha256": "81b5edcb2a09142eb72093a7cf33358cb2a000230186997fb50e5c43f3964f67",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 645
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_existing_frames_fps2.jsonl": {
+      "records": 269,
+      "valid": 269,
+      "sha256": "ea72edf5859993230030d0ab49aea3816ba2d7382fe1886426f9f051a298816c",
+      "index_sha256": "0c6273547b02c1767b4b236d8382a83be31f502be8615c6b02da2e84cd8fb1f9",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 269
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/cctv_youtube_existing_frames_fps4.jsonl": {
+      "records": 1258,
+      "valid": 1258,
+      "sha256": "5e92032a3e42962bbfb8c0d2f62b0c11a030768a7b21715a978805e30151e3a3",
+      "index_sha256": "895da0ec9fa4f02adb5ba44be80e08e92787c9a1637aeaa13bfa99bcac235d48",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1258
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/danger_new_existing_frames_fps1.jsonl": {
+      "records": 629,
+      "valid": 629,
+      "sha256": "af33af259f6f26eb722742e28addebc186f7ff7f3184870ab8ed3cb247ea3001",
+      "index_sha256": "6e07ce6d040f0a2a2f384b5c1a95fc122468a9dd6eb4b40095fe6524cdfa5362",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 629
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/danger_new_existing_frames_fps2.jsonl": {
+      "records": 2503,
+      "valid": 2503,
+      "sha256": "eb5d569b75b09a16275956e3524c0f28c366fea8d7775264d99eb3af98a2410b",
+      "index_sha256": "9564a0c2445c5d5012f44e7572987336efd58c89360cdcadfdac0988358e79e6",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 2503
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/danger_new_existing_frames_fps4.jsonl": {
+      "records": 4302,
+      "valid": 4302,
+      "sha256": "7e01417c400a81e18ed88c020f4bf64f1137c99392eab0fe0a64a7b3fa0271c4",
+      "index_sha256": "77f5e333749dd46a5cd8c93c5e1488145b89cd9cba2f04a8fb3347238f2cb806",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 4302
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jinggao_new_en_existing_frames_fps4.jsonl": {
+      "records": 3838,
+      "valid": 3838,
+      "sha256": "0f1ac1cfe2aaa2b12dac0628ed7a5d753d16dd32e6ea2a9f92aadb3a786f5962",
+      "index_sha256": "8ee72de9095657f779f8d2f4c8f193882710ab1649a4232f78503c8c24cf7bab",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 3838
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jinggao_new_existing_frames_fps2.jsonl": {
+      "records": 1,
+      "valid": 1,
+      "sha256": "8a908a2c4fabedab34e0e50c558098de254fd7e38b991c30986a3b09ca02036e",
+      "index_sha256": "06d092e393ab56f05491de2c358856821426898021fb62a5c369b3bc69c6d567",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 1
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jinggao_new_existing_frames_fps4.jsonl": {
+      "records": 4466,
+      "valid": 4466,
+      "sha256": "f1fe4aa19b26416fb4309a3e5b184989092cb415a8633c5aa977a19877448336",
+      "index_sha256": "098c3d2de766965457c9f232a5e6d4cf83f3e9ba0184a9e69cdb7d0a9320879c",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 4466
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jishu2_gaixie_rewritten_existing_frames_fps1.jsonl": {
+      "records": 28,
+      "valid": 28,
+      "sha256": "978c159bc154cc20d5c07c4c17c457aa78a27240a54926d87d6c55d59903e67a",
+      "index_sha256": "32d9925f6f956cd4515fc4587b85fcfaa3fdeb63c69ce8a4177e4de03705397e",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 28
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jishu2_gaixie_rewritten_existing_frames_fps2.jsonl": {
+      "records": 121,
+      "valid": 121,
+      "sha256": "67baf43a57a605777b175f3d5ef9c2f674e9ca03a68a113ecfa55b4c00915386",
+      "index_sha256": "2b0b353f3ec9710e092d098e4b4fc8f5bf1b9f8e29974b9516fb124dc638017b",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 121
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/jishu2_gaixie_rewritten_existing_frames_fps4.jsonl": {
+      "records": 43,
+      "valid": 43,
+      "sha256": "267c0d3f1ef380ac8aaa2f45ebfa8aacbc21e0095c6c5095c551c78e4a21ea6e",
+      "index_sha256": "5845f21794e4c738fc100839d1f8d4579c717c93c6fdb56100428ef6dd39d615",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 43
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_existing_frames_fps1.jsonl": {
+      "records": 3601,
+      "valid": 3601,
+      "sha256": "82ccd8c132ef9a0722f2427b30852b19723ac6ab5f3e85e1277ab65ba836d6a4",
+      "index_sha256": "fe04fa2bd318fe1f6243fadc6ad17d0d8eafeb6cf2794840f57be0c4af8e57eb",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 3601
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_existing_frames_fps2.jsonl": {
+      "records": 13006,
+      "valid": 13006,
+      "sha256": "adf2b184975fdfdfc0c18dbeacd9b1881d6f27f0df4f39b760b247d878a8b293",
+      "index_sha256": "f2a95b1ef62c6a0798a1be634325f354be4268f6975ac5f89fb885182a1591d5",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 13006
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_existing_frames_fps4.jsonl": {
+      "records": 11222,
+      "valid": 11222,
+      "sha256": "e8f8c9775937bcdee4bd59cef2aa3f72c9c13a06d92c27a742992ddb4b37ccc8",
+      "index_sha256": "29beb3d5b33b92da84ae239cb07a2a2d6ae73ac871b560880620744e93dd482c",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 11222
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_v2_existing_frames_fps1.jsonl": {
+      "records": 4507,
+      "valid": 4507,
+      "sha256": "244ac752d7f3eaf3edd13c9ed7e9e24f3c8fa65d4d46537cf60d1e14159b81ed",
+      "index_sha256": "e4dbaec53e9df8c46d3030d5186b8f16450cdd464f0cd49884f1380e8dd8fd31",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 4507
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_v2_existing_frames_fps2.jsonl": {
+      "records": 15151,
+      "valid": 15151,
+      "sha256": "213d15c0d5e56bc1453d0becb0aca6ac4427bdc0a1846e424df7dc7657b002a1",
+      "index_sha256": "17f2fc6abdace270e1f596400716ae0a159bad2aee3af9d749626d378c2a44c6",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 15151
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/pov_v2_existing_frames_fps4.jsonl": {
+      "records": 11280,
+      "valid": 11280,
+      "sha256": "467047b71ce18adbe8d6f6713792545adb7b3bd66a6d371ea3b6121c064e2ec2",
+      "index_sha256": "db137e3fa8455590ef67287b6d3f43ef3ee5ada30d84d918baa5c508f81cb182",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 11280
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/remind_2_existing_frames_fps1.jsonl": {
+      "records": 277,
+      "valid": 277,
+      "sha256": "0a98142af8daf3edad1412780fbe6cb5f8396c5cad4acd88128d8b5892dd94c7",
+      "index_sha256": "5c093db11fd4d753ec6fbdb63fc9c0fbc62bdb346f847a3764562f1ec7df0cc1",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 277
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/remind_2_existing_frames_fps2.jsonl": {
+      "records": 721,
+      "valid": 721,
+      "sha256": "3b71ebf4180375df9e277356500cfe6418452ba53184388f70e6fa669d19144c",
+      "index_sha256": "34120dd7db7fe32733a2736f8f629e253649dfa90d0eaa08f973cff700b38727",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 721
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/remind_2_existing_frames_fps4.jsonl": {
+      "records": 1380,
+      "valid": 1380,
+      "sha256": "3048ef6e735bd99a173ff6386d0dd18982095c558c5c960511574398c165c4a2",
+      "index_sha256": "b5e9af53d57e956ca42b4567733968de408fdc20857ce6973ab67bd933d31044",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1380
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_en_existing_frames_fps1.jsonl": {
+      "records": 2862,
+      "valid": 2862,
+      "sha256": "c16720e9dd4cb6b647a44148165968a6e4137f3f31bcded9b947462bdc3980a5",
+      "index_sha256": "4fdb7d4ac4847d1a9928d32ecea6d4a0ff835fffb54d1ae9db5dd1497bfbe242",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 2862
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_en_existing_frames_fps2.jsonl": {
+      "records": 6237,
+      "valid": 6237,
+      "sha256": "be1bace70d76741df1ee294ff2714e4d98803c3b851d161b682a8dec39063563",
+      "index_sha256": "d8213fd88388781b3c819236c723f551da02a3212a78d438b47a78f23eef65ec",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 6237
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_en_existing_frames_fps4.jsonl": {
+      "records": 2804,
+      "valid": 2804,
+      "sha256": "f1950f8fde90c49b61b9c531e98463ea637d5aa0eda36570924876956dfa74c7",
+      "index_sha256": "a85de98762fc697647ac8c63d7f2c0a14800478c51841774fd392291e51409f5",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 2804
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_existing_frames_fps1.jsonl": {
+      "records": 2862,
+      "valid": 2862,
+      "sha256": "c87620ee5920e2724c55f9215b5e92f600c88b7541619e007565e34bfd334a8b",
+      "index_sha256": "2e519f8b305fcc5f8a700f3812dba17a4037e0ef39f03c7461da5151b8c6e8ac",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 2862
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_existing_frames_fps2.jsonl": {
+      "records": 6237,
+      "valid": 6237,
+      "sha256": "aa26fc8d1b2e0f0b469c445545683425bdad029fd3933ee5126f3571b19f187d",
+      "index_sha256": "910d30066ef88523a723a10e9a7e3f0db5efa59205a8a3ca0aa0002a87949b5f",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 6237
+    },
+    "Proactive_Interaction/JoyVL/Alerts_and_reminders/timelens_new_existing_frames_fps4.jsonl": {
+      "records": 2804,
+      "valid": 2804,
+      "sha256": "54a7d4c20b56547bb20c653780421e3db9bfa84e488025577fe15c2e6e500ec1",
+      "index_sha256": "b1a6ee7155c5734c6ea8a513371355140b106e3957bc5d37a6c5c6bb843a88c5",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 2804
+    },
+    "Proactive_Interaction/JoyVL/Continuous_description/continue_existing_frames_fps4.jsonl": {
+      "records": 1000,
+      "valid": 1000,
+      "sha256": "4d16ad93dceb8008f37afd5c2e48401b60decb900bb629d77a1b6ad69d6697df",
+      "index_sha256": "8fd33f43d582b822158fe29979e52677cd9c42f02de282e06de939088b1b52ba",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1000
+    },
+    "Proactive_Interaction/JoyVL/Procedural_assistance/continue_existing_frames_fps1.jsonl": {
+      "records": 70,
+      "valid": 70,
+      "sha256": "e06112fa8c11346d76baadb126c6c07949aa523ce95b9c865a7db407aabecd1a",
+      "index_sha256": "132830b4323b09d88a500f39b0920212358da23ac624ffedcec04c0f9997b4bb",
+      "prompt": "prompt_06",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 70
+    },
+    "Proactive_Interaction/JoyVL/Procedural_assistance/continue_existing_frames_fps2.jsonl": {
+      "records": 27,
+      "valid": 27,
+      "sha256": "87fb9cd8cb3bb9ca394462c412c8a345d8270dca80eaaa49e2ac1852712f8600",
+      "index_sha256": "cfd3984d84a94f313a2979f3a10ac292a013d9303fc48532cc05bb1278c10fe2",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 27
+    },
+    "Proactive_Interaction/MMDuet2/Continuous_description/livewhisperx_available_sentence_16200.jsonl": {
+      "records": 16197,
+      "valid": 16197,
+      "sha256": "0bdf0995d78eb3e3c2e00400476366b247e43c46840bd576d9f0e9f00d87b6ff",
+      "index_sha256": "f40e2568c729efc27dcabd45d4c77f1915b0e8d7f8df1b954a2b8f6bfd7932d8",
+      "prompt": "prompt_07",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 16197
+    },
+    "Proactive_Interaction/OneStreamer-Core/Active_counting/perceptiontest_active_counting.jsonl": {
+      "records": 6831,
+      "valid": 6831,
+      "sha256": "cc15210630ed22fd3c73d65413797ae1c187b16940747e3edc9fcb8e03f19d6a",
+      "index_sha256": "ff0f81755014dd20e7c864df1ca2e4d17ca5b6ed8eeb3cbf9e08efd85d3abc02",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 6831
+    },
+    "Proactive_Interaction/OneStreamer-Core/Active_counting/thumos_active_counting.jsonl": {
+      "records": 311,
+      "valid": 311,
+      "sha256": "f95a3ce432934ed71e70b23398a7d5fe74e97fa2c8722090e05719e472f7fef2",
+      "index_sha256": "e96ccab73d38594d550abc1243b7ed0434563aa0bdecf11bdbd038bd2283d524",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 311
+    },
+    "Proactive_Interaction/OneStreamer-Core/Alerts_and_reminders/timelens2_93k_supplement_3062.jsonl": {
+      "records": 3062,
+      "valid": 3062,
+      "sha256": "f4d49b8009e1bc342cd6d45cbf4b1471095d08e27c69acd7b057fba78bc2a777",
+      "index_sha256": "1c08606fb10b8d324e0720f873390a0cd8c3f82e651d778cf360512e0f07e4c3",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 0.6257348138471588,
+      "samples": 1916
+    },
+    "Proactive_Interaction/OneStreamer-Core/Alerts_and_reminders/timelens_100k_supplement_3062.jsonl": {
+      "records": 3062,
+      "valid": 3062,
+      "sha256": "0b7f6ef81e981a999ca98b4cd2a9c62a16ce57a1ca498e27f38822940256c814",
+      "index_sha256": "a937fe2ec80348858e37bdd701e23f949c00fed0810c0a7a9b216adaf64fffa8",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 0.6260613977792293,
+      "samples": 1917
+    },
+    "Proactive_Interaction/OneStreamer-Core/Continuous_description/coin_continuous_description.jsonl": {
+      "records": 793,
+      "valid": 793,
+      "sha256": "d18d080e842c2f6bdae7dd5502e3ba183358732764d2391b07defdc425caaafe",
+      "index_sha256": "7b72f907e47de3ccc6e9624940c22a7bc66ea27ff2667370c1e16f0bd9fd7356",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 793
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/ActivityNet_grounding_stream.jsonl": {
+      "records": 3737,
+      "valid": 3737,
+      "sha256": "67366cd8ede17fea7810d9415991ed29032c54682e1a4f41dfcdb1b6d1cacb35",
+      "index_sha256": "d078d23e136c5b9a4258bb8a245b6b28d841eed6d525437b63e46081a7c316ad",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 1868
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/LLaVA_Video_grounding_stream.jsonl": {
+      "records": 12522,
+      "valid": 12522,
+      "sha256": "b92a1bded6b0976cdfe667ffe30dcdd71fec1ff01afa0effb7fe40daec01872b",
+      "index_sha256": "36a3547fe44e4575818b3772e214204330c7df7c465145ee9097c28a0a1d402e",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 6261
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/QVHighlight_grounding_stream.jsonl": {
+      "records": 7951,
+      "valid": 7951,
+      "sha256": "e585991bfa535432fdad10e4c1848e127baa964cbde99d19e6db14615af00c15",
+      "index_sha256": "323e36ac746f7a9b871518a125d4cbaefeb4a615323666cf0afd3d923084bee2",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 3975
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/Queryd_stream.jsonl": {
+      "records": 4267,
+      "valid": 4267,
+      "sha256": "dfec6292f5bc9ba0db04f569a239f837f758d9c7e4d0900198cd40b0922ff9e5",
+      "index_sha256": "3f1674fc9829ebfae65531ffbc83e7e883ffb8576d8c86b9c88429127175594c",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 2133
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/didemo_stream.jsonl": {
+      "records": 33000,
+      "valid": 33000,
+      "sha256": "7ab40df8cfac68d212c9fc944ba3c1da281d5de625e6f123ee8bf6e5615dcbba",
+      "index_sha256": "e9e66974be3f6a26affcd72b958f819a329b4eb044b8a8d32830ffa4d663c4ae",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 16500
+    },
+    "Proactive_Interaction/Streamo/Alerts_and_reminders/tacos_stream.jsonl": {
+      "records": 6693,
+      "valid": 6693,
+      "sha256": "83f31468159dcd4e66d3b9ad85d3792ace7c2240b2ba84e79e63de50340299fa",
+      "index_sha256": "574437210570848a77dd1d58edf8adae8e7657882602e21c956bb3cfb6af3db5",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 3346
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/ActivityNet_narration_stream.jsonl": {
+      "records": 13546,
+      "valid": 13546,
+      "sha256": "a33c635aca14fff9237d6dc4315ab2b96019fd6fbe3e5b88b55fbb1a8596face",
+      "index_sha256": "1d3037de0752578327c971c6cdedfae434076f383a6ce82599f0f843f81f31cc",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 6773
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/ActivityNet_stream.jsonl": {
+      "records": 495,
+      "valid": 495,
+      "sha256": "279d64c7aa794f49411ffedca98a6eb246c84d96f16c2289422515bcf504830d",
+      "index_sha256": "6fefaf05f341db85084efe19d768fee5a87ff34eea1963d6f4ccfe54eb745c7a",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 247
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/COIN_stream.jsonl": {
+      "records": 5540,
+      "valid": 5540,
+      "sha256": "d685f79a6be83a6c0d14d5b5ee7733b54bd3019973c67e34c83b1c83bf25ea7a",
+      "index_sha256": "8ed892b642777d5bf3bd15f0efc327b817d638d9f16fedcfbe84fab3c7656506",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 2770
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/LLaVA_Video_stream.jsonl": {
+      "records": 4526,
+      "valid": 4526,
+      "sha256": "6c462467c7ad587505b502e03ef2b8997f927e71478046b9ee20dc735219db0c",
+      "index_sha256": "d57e243589a7fbe107cb47b93cf04ead26d5955a6c31af49d35e5ae16fa63231",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 2263
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/QVHighlight_narration_stream_converted.jsonl": {
+      "records": 10438,
+      "valid": 10438,
+      "sha256": "401de72d80b95f46f53955083a376b843934f9736e2a2879cec61ad68be31ba3",
+      "index_sha256": "350d54de03a6424a7af2e08b619afe6dd8ad4e0c6f1faff907fd87e022637cc6",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 5219
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/QVHighlight_stream_converted.jsonl": {
+      "records": 2343,
+      "valid": 2343,
+      "sha256": "825e79261cffb1c4cbfeda3addff714ec87c4ac82a2b0a8364726cf113e5adc8",
+      "index_sha256": "e237c174afcc5b211c4fde36d511b0631f44a23580ebd21b6b57a8b287316a34",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 1171
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/Youcookv2_stream.jsonl": {
+      "records": 1179,
+      "valid": 1178,
+      "sha256": "dadafa3033f17e300019ae138b1e66af9282c2f15bc4b41789bd205c97afa54c",
+      "index_sha256": "5665797c164c8138a1e0540e5bdab44699895efcdc7f410d98da35ccb174051b",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 589
+    },
+    "Proactive_Interaction/Streamo/Continuous_description/how_to_step_stream.jsonl": {
+      "records": 19334,
+      "valid": 19334,
+      "sha256": "0d0a5b004d01bd7415bd21d9b4f8290cf2b0236f7cd5568e1317b5a49c35d2f6",
+      "index_sha256": "7f0cc0ca66dc86827eed7c30ad12814f60a3f4421395903a3426e17de52a4798",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 9667
+    },
+    "Proactive_Interaction/ViSpeak/Contextual_feedback/Anomaly_Warning_oops_train_4fps.jsonl": {
+      "records": 2993,
+      "valid": 2993,
+      "sha256": "95684afd56214f431e7dbec58529bbba69d3a6dfa82b0dfb1e5e580d3a0f0f76",
+      "index_sha256": "44f0faa581b593bbc511865059ba182f78b7f42b4e212e47c21630421b9e9597",
+      "prompt": "prompt_09",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 2993
+    },
+    "Proactive_Interaction/ViSpeak/Contextual_feedback/HumorQA_train_2k_4fps.jsonl": {
+      "records": 1649,
+      "valid": 1649,
+      "sha256": "fd3748e1bcded9386664f7c149adad1b7c7af792eb2b30ba7b0d331a9b354b5f",
+      "index_sha256": "3ee053f13bfe028b5029e49d8ef1518f24b7d38ef18e94739c7d84eda9f6b8ad",
+      "prompt": "prompt_10",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1649
+    },
+    "Proactive_Interaction/ViSpeak/Visual_interaction/Gesture_Understanding_trainv3_7k_4fps.jsonl": {
+      "records": 6908,
+      "valid": 6908,
+      "sha256": "03284239e680d317c279be351a737f7bf443044152cf53dd7c2353fe7aa88a16",
+      "index_sha256": "90f590ef65590b6c71c62437a668ecec7e1534fc0f8d92d1777918e5bd39a78b",
+      "prompt": "prompt_11",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 6908
+    },
+    "Proactive_Interaction/ViSpeak/Visual_interaction/interruption_text_training_data_4fps.jsonl": {
+      "records": 1084,
+      "valid": 1084,
+      "sha256": "60dd6787180452b26b824d0a1af7689d91cba3c92922d66efc6dcab58f014183",
+      "index_sha256": "e79ba30a3f92d052f51a4a001a579a9e411aabfc2f4175de1c6bb6967e02c454",
+      "prompt": "prompt_12",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1084
+    },
+    "Proactive_Interaction/ViSpeak/Visual_interaction/wake_up_text_training_data_split_4fps_left_only.jsonl": {
+      "records": 1046,
+      "valid": 1046,
+      "sha256": "6ff89a5d2ccd63770fada235570b8512009c6e4868229435373ec6d899bc23c9",
+      "index_sha256": "e43573a35287385ea44d9fc0750f1a09e969591ce6ae72bde12cdb02b185b130",
+      "prompt": "prompt_13",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1046
+    },
+    "Proactive_QA/JoyVL/Gesture_and_expression_QA/biaoqing_existing_frames_fps4.jsonl": {
+      "records": 3908,
+      "valid": 3908,
+      "sha256": "c4040e4cc63c8eaa0c29b9203de14a4c0e012f67c555ba20474138ef804b9065",
+      "index_sha256": "7e8ca5300de779a1720a76fdfaeaf559d4bf1f09869c520617f4e82afa49728a",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 3908
+    },
+    "Proactive_QA/JoyVL/Gesture_and_expression_QA/shoushi_new_en_existing_frames_fps4.jsonl": {
+      "records": 8437,
+      "valid": 8437,
+      "sha256": "688edef4e31b2764dac7d262402ce8e5268fc11a9c0676efce354d0ad3d07b98",
+      "index_sha256": "38c6bec2064e52524368efe36d2ee49b5becf3491a2ed1ef100f1b6b032b20f6",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 8437
+    },
+    "Proactive_QA/JoyVL/Gesture_and_expression_QA/shoushi_new_existing_frames_fps4.jsonl": {
+      "records": 8437,
+      "valid": 8437,
+      "sha256": "2328987297cc5739f8775c4991c3485766dc75dbcdd186ec4e47f526d83e2950",
+      "index_sha256": "9cf3fa56ba70dbe3b6c28b692ec81a449623396a9e731b71e4279fb96dcbb19e",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 8437
+    },
+    "Proactive_QA/JoyVL/Temporal_QA/streaming_if_v4_gemini31pro_zh_1.8k_existing_frames_fps2.jsonl": {
+      "records": 16,
+      "valid": 16,
+      "sha256": "6d5a3a350e8364062a6bbb28ac19b67262c3ce963d6335e6cae792d0a2b1b91f",
+      "index_sha256": "bd94ecbf28c0e67dcddc2812730a19a2290a07fc4f9fd8cd51d6bb9faa452cb8",
+      "prompt": "prompt_06",
+      "fps": 2,
+      "sample_ratio": 1,
+      "samples": 16
+    },
+    "Proactive_QA/JoyVL/Temporal_QA/streaming_if_v4_gemini31pro_zh_1.8k_existing_frames_fps4.jsonl": {
+      "records": 1808,
+      "valid": 1808,
+      "sha256": "b5c564bd1f92d7664f9eee3f68b37cdda1215deb1c38085d64166d0edd17ab38",
+      "index_sha256": "58f9d71bd0f2f619469d4cd4a83db5b22d1eb5ea935411430cb14a883e1de91a",
+      "prompt": "prompt_06",
+      "fps": 4,
+      "sample_ratio": 1,
+      "samples": 1808
+    },
+    "Proactive_QA/MMDuet2/General_video_QA/live_whisperx_range1_4fps_stream.jsonl": {
+      "records": 16223,
+      "valid": 16223,
+      "sha256": "22dabc99d9e53581cd2f0cf119ea38e308bdab95d56739ac946e085482e71d01",
+      "index_sha256": "0be08a08133df99daac4655308ab3e60996b4f50f224c90dcb271baeb559ad29",
+      "prompt": "prompt_07",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 16223
+    },
+    "Proactive_QA/MMDuet2/Procedural_QA/egoexolearn_4fps_stream.jsonl": {
+      "records": 1263,
+      "valid": 1263,
+      "sha256": "d6706f18f32046dd5ba72679516c9cfbb3b2015ff9bbecaf62e6bc3f9a1cc43f",
+      "index_sha256": "3e03ebabd2ecefc871d4818666f23e6c4faf998549d18ac900efe463f07b25da",
+      "prompt": "prompt_07",
+      "fps": 1,
+      "sample_ratio": 1,
+      "samples": 1263
+    },
+    "Proactive_QA/OneStreamer-Core/Anomaly_QA/ucfcrime_anomaly_qa_4fps.jsonl": {
+      "records": 799,
+      "valid": 797,
+      "sha256": "732b3b3cb17a4d7b86f6fd2fea0baa87eed47be79b1407eefd22f6bf12aa6e6a",
+      "index_sha256": "f13d8f4487cc05c0b8d8c3f91dd708933a7f8eb11a436f8b5a8884efa4fd0d99",
+      "prompt": "prompt_08",
+      "fps": 2,
+      "sample_ratio": 1.0,
+      "samples": 797
+    },
+    "Proactive_QA/OneStreamer-Core/General_video_QA/magqa_39k_4fps_stream.jsonl": {
+      "records": 36754,
+      "valid": 36754,
+      "sha256": "9d9cb3909016a6c217d356bb50e7e4e89bb473ff865f7cb967b6b0b268ee7cfe",
+      "index_sha256": "5d456419db850af46923fb3acc81670d4e516fbc2508276cc8ee0531817befcc",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 1.0,
+      "samples": 36754
+    },
+    "Proactive_QA/OneStreamer-Core/Video-dialogue_QA/tvqa_dialogue_qa_3fps.jsonl": {
+      "records": 10000,
+      "valid": 10000,
+      "sha256": "a70323cd3edc8fa1b34631cae4e74a7a5572e9f69b31606bec73569db917135c",
+      "index_sha256": "8756f329faddbb95086d4c8f9f01d2d5ec447971f7da1b90286dc39bc75660a2",
+      "prompt": "prompt_14",
+      "fps": 3,
+      "sample_ratio": 1.0,
+      "samples": 10000
+    },
+    "Proactive_QA/Seeker/General_video_QA/llava-video_youtube_qa_mc_2_3_m_clue_single_w_tool_79848_merged_9973_stream.jsonl": {
+      "records": 9961,
+      "valid": 9961,
+      "sha256": "2ca0fb66e8fa476a3b2119558f6a17af9bfcc37b874b9b76df8133a1c377d2a8",
+      "index_sha256": "0a88c1cd4a453dda1bb02b5947e6b72c307b2da89ce40d412aa5d6be13a5bbf7",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 4980
+    },
+    "Proactive_QA/Seeker/General_video_QA/longvideodb_gemini_clue_single_w_tool_7000_merged_3805_stream.jsonl": {
+      "records": 3805,
+      "valid": 3805,
+      "sha256": "64273a2bacab96969c13384593eeb8d294329204f3ccef27e302f6fb5e94d084",
+      "index_sha256": "97955820ae0cd8f0fe6973813de8d2650fcfcf6a859446ba9e39db257cfa57d2",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 1902
+    },
+    "Proactive_QA/Seeker/General_video_QA/selfbuilt_1_qa_f180to600_clue_single_w_tool_5796_merged_2168_stream.jsonl": {
+      "records": 2168,
+      "valid": 2168,
+      "sha256": "acb52786c7eed2e5384894abfb93839f617e8b721c5cd001af7562e183dc4019",
+      "index_sha256": "98b6ab5cbf7d303a4b84ca5be7d364ba6569050503f00e539f09fb2854d13c19",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 1084
+    },
+    "Proactive_QA/Seeker/General_video_QA/selfbuilt_2_qa_f180to600_clue_single_w_tool_7491_merged_3691_stream.jsonl": {
+      "records": 3682,
+      "valid": 3682,
+      "sha256": "500d6eb70a407144b53683858e81b8e34db60a2601f46e793363330dc41306ac",
+      "index_sha256": "e99ce90da698a964fbd1bbc6ad6bab457874863e3934be346a6a08e749ba8cc8",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 1841
+    },
+    "Proactive_QA/Streamo/General_video_QA/Ego_timeqa_stream.jsonl": {
+      "records": 8894,
+      "valid": 8894,
+      "sha256": "d8dfcdedf28c5040a68928d1df16ed1be59f9dc94d12df85badc88f2b3166691",
+      "index_sha256": "75c81606af26bae0abe2d16c475656fa57ea22783b8415abd9b1286722c8ae2c",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 4447
+    },
+    "Proactive_QA/Streamo/General_video_QA/LLaVA_Video_qa_youtube_1_stream.jsonl": {
+      "records": 40919,
+      "valid": 40919,
+      "sha256": "48a1215053119d168588af4620629293a58e4ce3045b3f5b630e4d362689fed6",
+      "index_sha256": "37321bdf8f7a57f53837827691ba558c4d5d1a4edc717c1b6e2b6c0dce5cda40",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 20459
+    },
+    "Proactive_QA/Streamo/General_video_QA/LLaVA_Video_qa_youtube_2_stream.jsonl": {
+      "records": 40079,
+      "valid": 40079,
+      "sha256": "77339782fe7433ce3e44795e6c9e032c7a3fa52b32f432e3582bab243732dc51",
+      "index_sha256": "601ac82807934577f7a12cb8d92487bbdb9556a2b967387d57ffb7ddd29e41aa",
+      "prompt": "prompt_08",
+      "fps": 4,
+      "sample_ratio": 0.5,
+      "samples": 20039
+    }
+  },
+  "offline": {
+    "academic_2_3_m_mc": {
+      "media": "videos",
+      "records": 6817,
+      "valid": 6817,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 736
+    },
+    "academic_1_2_m_oe": {
+      "media": "videos",
+      "records": 24018,
+      "valid": 24018,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 2595
+    },
+    "academic_2_3_m_caption_original": {
+      "media": "videos",
+      "records": 2786,
+      "valid": 2786,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 301
+    },
+    "academic_30_60_s_oe": {
+      "media": "videos",
+      "records": 56726,
+      "valid": 56726,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 6130
+    },
+    "academic_1_2_m_mc": {
+      "media": "videos",
+      "records": 4125,
+      "valid": 4125,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 445
+    },
+    "academic_30_60_s_mc": {
+      "media": "videos",
+      "records": 19885,
+      "valid": 19885,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 2149
+    },
+    "academic_0_30_s_mc": {
+      "media": "videos",
+      "records": 5670,
+      "valid": 5670,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 612
+    },
+    "academic_1_2_m_caption_original": {
+      "media": "videos",
+      "records": 4233,
+      "valid": 4233,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 457
+    },
+    "academic_30_60_s_caption_original": {
+      "media": "videos",
+      "records": 10303,
+      "valid": 10303,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 1113
+    },
+    "academic_0_30_s_oe": {
+      "media": "videos",
+      "records": 47965,
+      "valid": 47965,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 5183
+    },
+    "academic_2_3_m_oe": {
+      "media": "videos",
+      "records": 16136,
+      "valid": 16136,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 1743
+    },
+    "academic_0_30_s_caption_original": {
+      "media": "videos",
+      "records": 11861,
+      "valid": 11861,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 1281
+    },
+    "academic_0_30_s_caption_rewrite": {
+      "media": "videos",
+      "records": 11858,
+      "valid": 11858,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 1281
+    },
+    "academic_1_2_m_caption_rewrite": {
+      "media": "videos",
+      "records": 4229,
+      "valid": 4229,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 457
+    },
+    "academic_2_3_m_caption_rewrite": {
+      "media": "videos",
+      "records": 2785,
+      "valid": 2785,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 300
+    },
+    "academic_30_60_s_caption_rewrite": {
+      "media": "videos",
+      "records": 10300,
+      "valid": 10300,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 1113
+    },
+    "youtube_0_30_s_mc": {
+      "media": "frames",
+      "records": 39120,
+      "valid": 39120,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 4227
+    },
+    "youtube_0_30_s_oe": {
+      "media": "frames",
+      "records": 419969,
+      "valid": 419969,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 45389
+    },
+    "youtube_1_2_m_mc": {
+      "media": "frames",
+      "records": 39533,
+      "valid": 39533,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 4272
+    },
+    "youtube_1_2_m_oe": {
+      "media": "frames",
+      "records": 136804,
+      "valid": 136804,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 14785
+    },
+    "youtube_2_3_m_mc": {
+      "media": "frames",
+      "records": 39759,
+      "valid": 39759,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 4297
+    },
+    "youtube_2_3_m_oe": {
+      "media": "frames",
+      "records": 140866,
+      "valid": 140866,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 15224
+    },
+    "youtube_30_60_s_mc": {
+      "media": "frames",
+      "records": 39589,
+      "valid": 39589,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 4278
+    },
+    "youtube_30_60_s_oe": {
+      "media": "frames",
+      "records": 110402,
+      "valid": 110402,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 11931
+    },
+    "youtube_0_30_s_caption": {
+      "media": "frames",
+      "records": 79315,
+      "valid": 79315,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 8572
+    },
+    "youtube_1_2_m_caption": {
+      "media": "frames",
+      "records": 23996,
+      "valid": 23996,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 2593
+    },
+    "youtube_2_3_m_caption": {
+      "media": "frames",
+      "records": 24647,
+      "valid": 24647,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 2663
+    },
+    "youtube_30_60_s_caption": {
+      "media": "frames",
+      "records": 19935,
+      "valid": 19935,
+      "prompt": "llava_caption",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 2154
+    },
+    "activitynetqa_0_30_s_oe": {
+      "media": "videos",
+      "records": 2031,
+      "valid": 2031,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 219
+    },
+    "nextqa_0_30_s_mc": {
+      "media": "videos",
+      "records": 4828,
+      "valid": 4828,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 521
+    },
+    "nextqa_0_30_s_oe": {
+      "media": "videos",
+      "records": 3534,
+      "valid": 3534,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 381
+    },
+    "activitynetqa_1_2_m_oe": {
+      "media": "videos",
+      "records": 3308,
+      "valid": 3308,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 357
+    },
+    "nextqa_1_2_m_mc": {
+      "media": "videos",
+      "records": 4086,
+      "valid": 4086,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 441
+    },
+    "nextqa_1_2_m_oe": {
+      "media": "videos",
+      "records": 3051,
+      "valid": 3051,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 329
+    },
+    "activitynetqa_2_3_m_oe": {
+      "media": "videos",
+      "records": 4907,
+      "valid": 4907,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 530
+    },
+    "nextqa_2_3_m_mc": {
+      "media": "videos",
+      "records": 44,
+      "valid": 44,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 4
+    },
+    "nextqa_2_3_m_oe": {
+      "media": "videos",
+      "records": 29,
+      "valid": 29,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 3
+    },
+    "activitynetqa_30_60_s_oe": {
+      "media": "videos",
+      "records": 3063,
+      "valid": 3063,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 331
+    },
+    "nextqa_30_60_s_mc": {
+      "media": "videos",
+      "records": 5942,
+      "valid": 5942,
+      "prompt": "llava_mc",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 642
+    },
+    "nextqa_30_60_s_oe": {
+      "media": "videos",
+      "records": 4400,
+      "valid": 4400,
+      "prompt": "llava_oe",
+      "fps": 2,
+      "sample_ratio": 0.1080774,
+      "samples": 475
+    }
+  }
+}
